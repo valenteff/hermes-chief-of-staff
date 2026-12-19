@@ -1,0 +1,8 @@
+name: chief_of_staff
+version: "0.1.0"
+manifest_version: 2
+api_version: 1
+kind: standalone
+license: Apache-2.0
+description: Project reviews, proactive studies and evidence-based follow-through. Local SQLite ledger. No direct sends.
+provides_tools: [chief_of_staff_status, chief_of_staff_review]
