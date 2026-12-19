@@ -1,0 +1,183 @@
+{
+  "timezone": "UTC",
+  "quiet_hours": "21:00-07:00",
+  "daily_cap": 6,
+  "projects": {
+    "tutorial": {
+      "owner": "docs-team",
+      "mission": "Help more readers finish the sample tutorial. Use one synthetic cohort. Propose one reversible documentation experiment. Never modify a live website.",
+      "mode": "manage",
+      "ttl_minutes": 90,
+      "review_minutes": 240,
+      "daily_cap": 3,
+      "worker": null,
+      "source": "docs-team-aggregate",
+      "metrics": {
+        "privacy_errors": {
+          "target": "==0",
+          "priority": "critical",
+          "check": "Check whether anonymization checks passed."
+        },
+        "build_minutes": {
+          "target": "<=60",
+          "priority": "high",
+          "check": "Inspect build timings against the example budget."
+        },
+        "failed_builds": {
+          "target": "==0",
+          "priority": "high",
+          "check": "Trace the first failed documentation build."
+        },
+        "broken_links": {
+          "target": "==0",
+          "priority": "routine",
+          "check": "Check the first broken reference in the local fixtures."
+        },
+        "stale_pages": {
+          "target": "==0",
+          "priority": "routine",
+          "check": "Compare generated examples against their source versions."
+        },
+        "open_questions": {
+          "target": "==0",
+          "priority": "routine",
+          "check": "Identify repeated unanswered questions in the sample."
+        },
+        "readers": {
+          "target": ">=1",
+          "priority": "growth",
+          "check": "Check whether sample sessions reached the documentation."
+        },
+        "starters": {
+          "target": ">=1",
+          "priority": "growth",
+          "check": "Count sessions beginning the tutorial."
+        },
+        "downloads": {
+          "target": ">=1",
+          "priority": "growth",
+          "check": "Inspect the download step in a disposable workspace."
+        },
+        "installs": {
+          "target": ">=1",
+          "priority": "growth",
+          "check": "Check whether installation instructions match the fixture."
+        },
+        "configs": {
+          "target": ">=1",
+          "priority": "growth",
+          "check": "Check the first configuration example."
+        },
+        "first_runs": {
+          "target": ">=1",
+          "priority": "growth",
+          "check": "Review the first command and its expected output."
+        },
+        "checks": {
+          "target": ">=1",
+          "priority": "growth",
+          "check": "Examine the self-test instructions."
+        },
+        "graduates": {
+          "target": ">=1",
+          "priority": "growth",
+          "check": "Reproduce the final exercise with the local example."
+        }
+      },
+      "funnel": [
+        "readers",
+        "starters",
+        "downloads",
+        "installs",
+        "configs",
+        "first_runs",
+        "checks",
+        "graduates"
+      ]
+    },
+    "archive": {
+      "owner": "storage-team",
+      "mission": "Keep the migration paused and confirm that archived data can be restored.",
+      "mode": "paused",
+      "ttl_minutes": 60,
+      "review_minutes": 360,
+      "daily_cap": 0,
+      "worker": null,
+      "source": "storage-team-aggregate",
+      "metrics": {
+        "unexpected_runs": {
+          "target": "==0",
+          "priority": "critical",
+          "check": "Confirm migration remains paused."
+        },
+        "unexpected_writes": {
+          "target": "==0",
+          "priority": "critical",
+          "check": "Review write counters on the read-only archive."
+        },
+        "backup_bytes": {
+          "target": ">0",
+          "priority": "critical",
+          "check": "Check backup size and checksum evidence."
+        },
+        "restore_verified": {
+          "target": "==1",
+          "priority": "high",
+          "check": "Inspect the latest restore test."
+        },
+        "backup_age_hours": {
+          "target": "<=24",
+          "priority": "high",
+          "check": "Compare the timestamp to the backup schedule."
+        },
+        "source_online": {
+          "target": "==1",
+          "priority": "high",
+          "check": "Confirm source availability."
+        },
+        "free_disk_pct": {
+          "target": ">=15",
+          "priority": "routine",
+          "check": "Review storage usage."
+        }
+      }
+    },
+    "mirror": {
+      "owner": "infra-team",
+      "mission": "Observe package mirror health without publishing or modifying packages.",
+      "mode": "observe",
+      "ttl_minutes": 30,
+      "review_minutes": 120,
+      "daily_cap": 0,
+      "worker": null,
+      "source": "infra-team-aggregate",
+      "metrics": {
+        "invalid_signatures": {
+          "target": "==0",
+          "priority": "critical",
+          "check": "Inspect the verification report."
+        },
+        "checksum_errors": {
+          "target": "==0",
+          "priority": "critical",
+          "check": "Compare package digests."
+        },
+        "sync_failures": {
+          "target": "==0",
+          "priority": "high",
+          "check": "Check the last replication attempt."
+        },
+        "missing_indexes": {
+          "target": "==0",
+          "priority": "high",
+          "check": "Check index coverage."
+        },
+        "outdated_nodes": {
+          "target": "==0",
+          "priority": "high",
+          "check": "Inspect node freshness."
+        }
+      }
+    }
+  }
+}
